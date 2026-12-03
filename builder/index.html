@@ -6008,7 +6008,7 @@ function bsRender(){
     }
   }else{
     top.style.display="block";
-    top.appendChild(bsEl("div","bs-head",BS.makeOnly?BS.make+": "+BS.total+(BS.total===1?" kit":" kits"):BS.total+(BS.total===1?" kit matches “":" kits match “")+BS.q+"”"));
+    top.appendChild(bsEl("div","bs-head",BS.makeOnly?BS.make+": "+BS.total+(BS.total===1?" kit":" kits"):BS.total+(BS.total===1?" kit matches \u201c":" kits match \u201c")+BS.q+"\u201d"));
     top.appendChild(bsEl("div","bs-sub",(BS.makeOnly?"Pick your boat here, or choose your model from the list below.":"Pick your boat.")+" The outline shows the carpet we cut for it."));
   }
   var grid=bsEl("div","bs-grid");
@@ -6045,7 +6045,7 @@ function bsRun(q,live){
   BS.q=q;BS.year=s.year;BS.make=s.make;BS.makeOnly=s.makeOnly;BS.res=s.res;BS.total=s.res.length;BS.picked=-1;BS.open=true;
   if(live){
     if(!s.res.length&&!s.maybeMake&&bsSquash(q).length>=3){
-      BS.msg="No kit found for “"+q+"” yet. Keep typing, choose from the lists below, or call 888.283.0704.";
+      BS.msg="No kit found for \u201c"+q+"\u201d yet. Keep typing, choose from the lists below, or call 888.283.0704.";
     }
     bsRender();
     return true;
@@ -6066,9 +6066,9 @@ function bsRun(q,live){
   bsRender();
   if(s.make){
     g("make").value=s.make;updModels();
-    bsAlert(s.toks.length?"We did not find “"+s.toks.join(" ")+"” under "+s.make+". Choose your model from the list below, or call 888.283.0704.":"Showing "+s.make+" patterns. Choose your model and year below.");
+    bsAlert(s.toks.length?"We did not find \u201c"+s.toks.join(" ")+"\u201d under "+s.make+". Choose your model from the list below, or call 888.283.0704.":"Showing "+s.make+" patterns. Choose your model and year below.");
   }else{
-    bsAlert("No pattern found for “"+q+"”. Choose your make below, or call 888.283.0704 and we will check for you.");
+    bsAlert("No pattern found for \u201c"+q+"\u201d. Choose your make below, or call 888.283.0704 and we will check for you.");
   }
   var al=g("af-alert");if(al){al.classList.remove("as");al.classList.add("ai");var ic=al.querySelector("span");if(ic)ic.textContent="ℹ";}
   return true;
@@ -8178,7 +8178,7 @@ function submitQuoteModal(){
     '<\/div>'+(notes?'<div style="margin-top:10px;"><div class="lbl">Notes<\/div><div style="font-size:12px;color:#444;margin-top:3px;padding:8px;background:#f7f7f7;border-radius:4px;">'+notes+'<\/div><\/div>':'')+
     '<\/div>'+
     '<div class="price-row">'+
-    ‘<div><div class="ptotal">’+priceStr+’ <span style="font-size:13px;font-weight:400;color:#666;">delivered to your door<\/span><\/div><div class="pnote">Snaps included.<br>Carpet kits are custom made.<br>Delivers in 1–3 weeks.<\/div><\/div>’+
+    '<div><div class="ptotal">'+priceStr+' <span style="font-size:13px;font-weight:400;color:#666;">delivered to your door<\/span><\/div><div class="pnote">Snaps included.<br>Carpet kits are custom made.<br>Delivers in 1–3 weeks.<\/div><\/div>'+
     '<div class="qbox"><div class="qlbl">Your Quote #<\/div><div class="qval">'+qn+'<\/div><\/div>'+
     '<\/div>'+
     '<div class="cta">To order, call <strong>888.283.0704<\/strong> or visit <a href="https:\/\/boatcarpet.com">boatcarpet.com<\/a> &mdash; reference quote <strong>'+qn+'<\/strong>.<br><a href="mailto:info@boatcarpet.com?subject=Quote%20'+encodeURIComponent(qn)+'%20Order&body=Hi%2C%20I%20have%20quote%20'+encodeURIComponent(qn)+'%20for%20a%20'+encodeURIComponent(boatLabel)+'%20and%20would%20like%20to%20place%20my%20order.">&#9993; Email us to place this order<\/a><\/div>'+
@@ -8233,7 +8233,7 @@ var sibLastQuoteHtml="";
 var SIB_EX_TYPES={
   pieces:{t:"I only need certain pieces",ask:"Which pieces do you need?"},
   material:{t:"I want a different material",ask:"Which material and color would you like?"},
-  pattern:{t:"My boat’s layout is different",ask:"What is different about your boat’s layout? Photos help — we’ll reply by email so you can send them."}
+  pattern:{t:"My boat's layout is different",ask:"What is different about your boat's layout? Photos help — we'll reply by email so you can send them."}
 };
 function openSnapRequest(type){
   var info=SIB_EX_TYPES[type]||{t:"Custom request",ask:"Tell us what you need."};
@@ -8277,7 +8277,7 @@ function openSnapRequest(type){
 function sibNoPatSend(n,e){
   var ph=(g("np-phone").value||"").trim();
   var ymm=(g("np-ymm").value||((S.year||"")+" "+(S.make||"")+" "+(S.model||""))).replace(/\s+/g," ").trim();
-  if(!ymm){toast("Please enter your boat’s year, make and model.");g("np-ymm").focus();return;}
+  if(!ymm){toast("Please enter your boat's year, make and model.");g("np-ymm").focus();return;}
   if(e.indexOf("@")<1){toast("Please enter a valid email.");g("np-email").focus();return;}
   var b=document.querySelector("#nopat .btn.bp"),lbl=b?b.textContent:"";
   if(b){b.disabled=true;b.style.opacity="0.6";b.textContent="Sending...";}
@@ -8315,7 +8315,7 @@ function submitSnapRequest(){
     .then(function(o){
       if(o.s===200&&o.j&&o.j.ok){
         btn.style.display="none";
-        show(true,"&#10003; <strong>Thanks, we got your request.<\/strong><br><span style='font-size:12px;color:#334455'>We’ll email you at "+email.replace(/</g,"&lt;")+" with a price. Questions? Call 888.283.0704.<\/span>");
+        show(true,"&#10003; <strong>Thanks, we got your request.<\/strong><br><span style='font-size:12px;color:#334455'>We'll email you at "+email.replace(/</g,"&lt;")+" with a price. Questions? Call 888.283.0704.<\/span>");
         sibTrack("kit_custom_request",{request_type:type||""});
       }else{
         btn.disabled=false;btn.style.opacity="1";btn.textContent="Send my request";
@@ -8496,7 +8496,7 @@ function fallbackCopy(txt){
 (function(){
   if(!/\bskin-snapin\b/.test(document.documentElement.className)) return;
   try{
-    var h3=document.querySelector('#nopat h3'); if(h3) h3.textContent='Don’t see your boat? We may still have the pattern.';
+    var h3=document.querySelector('#nopat h3'); if(h3) h3.textContent='Don\u2019t see your boat? We may still have the pattern.';
     var nb=document.querySelector('#nopat .btn.bp'); if(nb) nb.textContent='Check for my pattern';
     var qs=document.getElementById('qm-sub'); if(qs) qs.textContent='We\u2019ll email you this quote \u2014 the same pattern, color and price you see now.';
     /* Nov 6 2026 - Snap In: the price is already shown, so this form emails the quote rather than asking for one */
