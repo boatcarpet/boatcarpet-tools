@@ -657,14 +657,11 @@ html.skin-snapin .nopat .btn.bp{width:100%!important}
 <!-- COL C: PRICE -->
 <div class="panel" id="p3">
   <div class="cfg-card">
-    <div class="cfg-col-hd">Get Your Price</div>
-    <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">ENTER YOUR ZIP CODE</label>
+    <div class="cfg-col-hd">📦 Enter your zip code to get your delivered price.</div>
     <input type="text" id="zip" placeholder="e.g. 48209" maxlength="5"
-      style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;box-sizing:border-box"
+      style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;box-sizing:border-box;margin-top:8px"
       oninput="calcAndShow()">
-    <div id="zip-prompt" style="padding:12px 0 4px;color:var(--muted);font-size:12.5px;line-height:1.5">
-      📦 Enter your zip code to get your delivered price.
-    </div>
+    <div id="zip-prompt" style="display:none"></div>
     <div id="rev-price-result" style="display:none">
       <div style="display:flex;align-items:baseline;gap:6px;margin:4px 0 2px">
         <div id="rev-price-big" style="font-size:30px;font-weight:800;color:var(--navy)"></div>
@@ -7475,7 +7472,7 @@ function resetDownstream(){
   var bg=g("bindGrid");if(bg)bg.classList.remove("show");
   var cbar=g("checkout-bar");if(cbar)cbar.style.display="none";
   var pr=g("rev-price-result");if(pr)pr.style.display="none";
-  var zp=g("zip-prompt");if(zp)zp.style.display="block";
+  var zp=g("zip-prompt");if(zp)zp.style.display="none";
   var sps=g("sb-price-sec");if(sps)sps.style.display="none";
   [g("p2"),g("p3")].forEach(function(el){if(el)el.classList.remove("active");});
 }
@@ -7891,15 +7888,15 @@ function calcAndShow(){
   var zipEl = g("zip");
   S.zip = zipEl ? zipEl.value.trim() : "";
   var zp = g("zip-prompt");
+  var p3hd = g("p3") ? g("p3").querySelector(".cfg-col-hd") : null;
   /* Color-first guard: price needs a color chosen. Guide instead of toast-spamming. */
   if(!S.color){
-    if(zp){ zp.style.display="block"; zp.innerHTML="📦 Pick a color, then enter your zip code to get your delivered price."; }
+    if(p3hd) p3hd.innerHTML="📦 Pick a color, then enter your zip code to get your delivered price.";
     var pr0=g("rev-price-result"); if(pr0) pr0.style.display="none";
     var cb0=g("checkout-bar"); if(cb0) cb0.style.display="none";
     return;
   }
-  if(zp) zp.style.display = (!S.zip||S.zip.length<5) ? "block" : "none";
-  if(zp && (!S.zip||S.zip.length<5)) zp.innerHTML="📦 Enter your zip code to get your delivered price.";
+  if(p3hd && (!S.zip||S.zip.length<5)) p3hd.innerHTML="📦 Enter your zip code to get your delivered price.";
   if(!S.zip||S.zip.length<5){ var pr2=g("rev-price-result"); if(pr2) pr2.style.display="none"; var cb2=g("checkout-bar"); if(cb2) cb2.style.display="none"; return; }
     if(!S.pricePerSY){ toast("Please select a color first."); return; }
   var sf = 0;
