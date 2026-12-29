@@ -657,13 +657,13 @@ html.skin-snapin .nopat .btn.bp{width:100%!important}
 <!-- COL C: PRICE -->
 <div class="panel" id="p3">
   <div class="cfg-card">
-    <div class="cfg-col-hd">Your Price</div>
-    <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">YOUR ZIP CODE</label>
+    <div class="cfg-col-hd">Get Your Price</div>
+    <label style="font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px">ENTER YOUR ZIP CODE</label>
     <input type="text" id="zip" placeholder="e.g. 48209" maxlength="5"
       style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;box-sizing:border-box"
       oninput="calcAndShow()">
     <div id="zip-prompt" style="padding:12px 0 4px;color:var(--muted);font-size:12.5px;line-height:1.5">
-      📦 Pick a color and enter your zip for your instant price, delivered to your door.
+      📦 Enter your zip code to get your delivered price.
     </div>
     <div id="rev-price-result" style="display:none">
       <div style="display:flex;align-items:baseline;gap:6px;margin:4px 0 2px">
@@ -7893,13 +7893,13 @@ function calcAndShow(){
   var zp = g("zip-prompt");
   /* Color-first guard: price needs a color chosen. Guide instead of toast-spamming. */
   if(!S.color){
-    if(zp){ zp.style.display="block"; zp.innerHTML="📦 Pick a color, then enter your zip for your instant price."; }
+    if(zp){ zp.style.display="block"; zp.innerHTML="📦 Pick a color, then enter your zip code to get your delivered price."; }
     var pr0=g("rev-price-result"); if(pr0) pr0.style.display="none";
     var cb0=g("checkout-bar"); if(cb0) cb0.style.display="none";
     return;
   }
   if(zp) zp.style.display = (!S.zip||S.zip.length<5) ? "block" : "none";
-  if(zp && (!S.zip||S.zip.length<5)) zp.innerHTML="📦 Enter your zip code above for your price, delivered to your door.";
+  if(zp && (!S.zip||S.zip.length<5)) zp.innerHTML="📦 Enter your zip code to get your delivered price.";
   if(!S.zip||S.zip.length<5){ var pr2=g("rev-price-result"); if(pr2) pr2.style.display="none"; var cb2=g("checkout-bar"); if(cb2) cb2.style.display="none"; return; }
     if(!S.pricePerSY){ toast("Please select a color first."); return; }
   var sf = 0;
