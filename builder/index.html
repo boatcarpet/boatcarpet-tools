@@ -662,6 +662,13 @@ html.skin-snapin .nopat .btn.bp{width:100%!important}
       style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;box-sizing:border-box;margin-top:8px"
       oninput="calcAndShow()">
     <div id="zip-prompt" style="display:none"></div>
+    <div id="price-selling-points" style="margin-top:14px;font-size:12px;color:#4a5a6a;line-height:1.8">
+      <div style="margin-bottom:6px">✓ Made in the USA</div>
+      <div style="margin-bottom:6px">✓ Snaps included</div>
+      <div style="margin-bottom:6px">✓ Free shipping</div>
+      <div style="margin-bottom:6px">✓ Custom made for your boat</div>
+      <div>✓ Delivers in 1–3 weeks</div>
+    </div>
     <div id="rev-price-result" style="display:none">
       <div style="display:flex;align-items:baseline;gap:6px;margin:4px 0 2px">
         <div id="rev-price-big" style="font-size:30px;font-weight:800;color:var(--navy)"></div>
@@ -7472,6 +7479,7 @@ function resetDownstream(){
   var bg=g("bindGrid");if(bg)bg.classList.remove("show");
   var cbar=g("checkout-bar");if(cbar)cbar.style.display="none";
   var pr=g("rev-price-result");if(pr)pr.style.display="none";
+  var psp=g("price-selling-points");if(psp)psp.style.display="block";
   var zp=g("zip-prompt");if(zp)zp.style.display="none";
   var sps=g("sb-price-sec");if(sps)sps.style.display="none";
   [g("p2"),g("p3")].forEach(function(el){if(el)el.classList.remove("active");});
@@ -7921,6 +7929,10 @@ function calcAndShow(){
   g("sb-price").textContent = "$"+bcPrice.toFixed(2);
   var priceResult = g("rev-price-result");
   if(priceResult) priceResult.style.display = "block";
+  /* v10.74 - update heading and hide selling points once price is visible */
+  var p3hd2 = g("p3") ? g("p3").querySelector(".cfg-col-hd") : null;
+  if(p3hd2) p3hd2.innerHTML="Your Price";
+  var psp = g("price-selling-points"); if(psp) psp.style.display="none";
   var priceBig = g("rev-price-big");
   if(priceBig) priceBig.textContent = "$"+bcPrice.toFixed(2);
   var yw = g("rev-year-warn");
