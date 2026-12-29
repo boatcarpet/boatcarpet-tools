@@ -14,7 +14,7 @@
   }
 }catch(e){}})();
 </script>
-<title>BoatCarpet.com — Custom Carpet Builder [v10.73]</title>
+<title>BoatCarpet.com — Custom Carpet Builder [v10.74]</title>
 <style>
 :root{
   --navy:#1a2e4a;--gold:#c9a84c;--blue:#1a7abf;--green:#2d8a4e;
@@ -6160,6 +6160,8 @@ function autoFill(){
 
 function updModels(pY,pM){
   const mk=g("make").value;S.make=mk;  /* ── Brand logo ── */
+  /* v10.74 - funnel tracking: make selected */
+  if(mk)sibTrack("builder_make_select",{kit_make:mk},mk);
   const LOGOS={
     'Baja':'https://boatcarpet.com/wp-content/uploads/baja31_watercraft.jpg',
     'Bayliner':'https://boatcarpet.com/wp-content/uploads/bayliner-logo.png',
@@ -6257,6 +6259,8 @@ function updModelYears(pY){
   const md2=g("model").value;if(md2==="not-listed"){showNotListed(g("make").value);return;}
   const mk=g("make").value,md=g("model").value;
   S.model=md;
+  /* v10.74 - funnel tracking: model selected */
+  if(mk&&md)sibTrack("builder_model_select",{kit_make:mk,kit_model:md},mk+"|"+md);
   const ys=g("year");
   ys.innerHTML='<option value=""> -  Year  - </option>';
   if(g("yr-help"))g("yr-help").style.display="none";
@@ -6623,6 +6627,8 @@ function selMat(name,matType,hex,psy,cardId,swatchSrc){
   document.querySelectorAll(".cc,.vc").forEach(function(el){el.classList.remove("sel");});
   const card=g(cardId);if(card)card.classList.add("sel");
   S.color=name;S.matType=matType;S.colorHex=hex;S.pricePerSY=psy;
+  /* v10.74 - funnel tracking: color selected */
+  if(name&&S.make&&S.model)sibTrack("builder_color_select",{kit_make:S.make,kit_model:S.model,kit_color:name},[S.make,S.model,name].join("|"));
   /* store the swatch image path directly off the card / vinyl data - this is
      what the pattern renderer uses to texture-fill. Passing the path
      explicitly avoids fragile name->id->path guessing (the v9.62 bug:
