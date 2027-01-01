@@ -6342,6 +6342,11 @@ function bringIntoView(el){
 }
 document.addEventListener("DOMContentLoaded",function(){
   var y=g("year");if(y)y.addEventListener("change",function(){setTimeout(advanceAfterYear,120);});
+  /* If ?hidenopat=1, replace the old form with a link to the pattern lookup tool (Snap In site only) */
+  if(new URLSearchParams(window.location.search).get("hidenopat")){
+    var np=g("nopat");
+    if(np) np.innerHTML='<h3>Don\u2019t see your boat? We may still have the pattern.</h3><p style="font-size:14px;color:#5a4300;margin:0 0 14px 0;line-height:1.5;">We have access to patterns for hundreds of additional boats. Check instantly \u2014 no information needed.</p><a href="https://snapinboatcarpets.com/wp-content/uploads/2027/01/boat-pattern-lookup.html" style="display:inline-block;padding:12px 28px;background:#2c3e50;color:#fff;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;">Check if we have your boat\u2019s pattern \u2192</a>';
+  }
 });
 function sniff(){
   /* If make/model/year changed, reset pattern confirmation AND everything below */
